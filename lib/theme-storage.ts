@@ -9,8 +9,8 @@ registerKvMigration(THEME_PROFILE_STORAGE_KEY);
 const THEME_DB_NAME = "ai_phone_theme_db_v1";
 const THEME_DB_VERSION = 2;
 const THEME_ASSET_STORE = "assets";
-const IMAGE_MAX_DIMENSION = 2200;
-const IMAGE_TARGET_SIZE_BYTES = 2 * 1024 * 1024;
+const IMAGE_MAX_DIMENSION = 4096;
+const IMAGE_TARGET_SIZE_BYTES = 10 * 1024 * 1024;
 /**
  * 动图（GIF）不经 canvas 重编码，会原样落库，因此单独限制体积。
  * dataUrl 存储比原文件再大约 1/3，超过这个阈值应让用户换图而不是静默拍平成静帧。
