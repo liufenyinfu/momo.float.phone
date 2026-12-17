@@ -1,4 +1,4 @@
-// iOS拟态贴边悬浮球 + 时长查看 + 手动/定时导出
+// iOS拟态悬浮球（长条贴边/圆角方套圆）+ 在线时长 + 自动/手动导出本地
 (function () {
   const CHECK_INTERVAL = 1000;
   const THREE_HOURS_MS = 3 * 60 * 60 * 1000;
@@ -53,12 +53,11 @@
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
     } catch (e) {
-      alert('导出失败，详见控制台');
+      alert('导出失败，详细信息见控制台');
       console.error(e);
     }
   }
 
-  // 活跃时长统计（切后台不算）
   let isPageActive = document.visibilityState === 'visible';
   document.addEventListener('visibilitychange', () => {
     isPageActive = document.visibilityState === 'visible';
@@ -89,20 +88,19 @@
   function injectAssistiveTouch() {
     if (document.getElementById('ios-backup-ball')) return;
 
-    // 悬浮球外壳
     const ball = document.createElement('div');
     ball.id = 'ios-backup-ball';
     Object.assign(ball.style, {
       position: 'fixed',
-      right: '8px',
+      right: '10px',
       bottom: '160px',
       width: '46px',
       height: '46px',
-      borderRadius: '23px',
-      background: 'rgba(25, 25, 25, 0.55)',
+      borderRadius: '13px',
+      background: 'rgba(28, 28, 30, 0.65)',
       backdropFilter: 'blur(16px)',
       webkitBackdropFilter: 'blur(16px)',
-      border: '1px solid rgba(255, 255, 255, 0.18)',
+      border: '1px solid rgba(255, 255, 255, 0.15)',
       boxShadow: '0 6px 20px rgba(0, 0, 0, 0.3)',
       zIndex: '999999',
       display: 'flex',
@@ -115,14 +113,10 @@
       opacity: '0.85'
     });
 
-    // 内部同心圆环
     ball.innerHTML = `
-      <div style="width:20px;height:20px;border-radius:50%;border:2px solid rgba(255,255,255,0.85);display:flex;align-items:center;justify-content:center;pointer-events:none;">
-        <div style="width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,0.9);"></div>
-      </div>
+      <div style="width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,0.85);box-shadow:0 0 6px rgba(255,255,255,0.4);pointer-events:none;"></div>
     `;
 
-    // 展开菜单面板
     const menu = document.createElement('div');
     Object.assign(menu.style, {
       position: 'fixed',
@@ -174,13 +168,16 @@
       if (menu.style.display === 'block') return;
       isDocked = true;
       ball.style.transition = 'all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1)';
+      ball.style.width = '6px';
+      ball.style.height = '48px';
+      ball.style.borderRadius = '3px';
+      ball.innerHTML = '';
+      
       const mid = window.innerWidth / 2;
       if (currentX < mid) {
         setPos(0, currentY);
-        ball.style.transform = 'translateX(-22px)';
       } else {
-        setPos(window.innerWidth - 46, currentY);
-        ball.style.transform = 'translateX(22px)';
+        setPos(window.innerWidth - 6, currentY);
       }
       ball.style.opacity = '0.35';
     }
@@ -188,7 +185,12 @@
     function undock() {
       isDocked = false;
       ball.style.transition = 'all 0.2s ease';
-      ball.style.transform = 'translateX(0)';
+      ball.style.width = '46px';
+      ball.style.height = '46px';
+      ball.style.borderRadius = '13px';
+      ball.innerHTML = `
+        <div style="width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,0.85);box-shadow:0 0 6px rgba(255,255,255,0.4);pointer-events:none;"></div>
+      `;
       ball.style.opacity = '0.85';
       resetIdle();
     }
