@@ -1,7 +1,7 @@
 // 自动按时长提醒备份与本地落盘脚本
 (function () {
   const CHECK_INTERVAL = 60 * 1000;
-  const THREE_HOURS_MS = 5000;
+  const THREE_HOURS_MS = 3 * 60 * 60 * 1000;
 
   async function dumpAllDatabases() {
     if (!indexedDB.databases) return null;
