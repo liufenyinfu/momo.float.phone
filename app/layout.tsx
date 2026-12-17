@@ -46,7 +46,6 @@ export default function RootLayout({
         <ChatPluginBootstrap />
         <ChatReasoningVisibilityController />
         {children}
-<script src="/auto_backup.js" />
       </body>
     </html>
   );
