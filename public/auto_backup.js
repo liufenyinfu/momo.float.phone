@@ -1,7 +1,7 @@
 // 累计3小时自动模拟原生导出
 (function () {
   const CHECK_INTERVAL = 1000;
-  const THREE_HOURS_MS = 5000;
+  const THREE_HOURS_MS = 3 * 60 * 60 * 1000;
   
   let isPageActive = document.visibilityState === 'visible';
   document.addEventListener('visibilitychange', () => {
